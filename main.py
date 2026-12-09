@@ -16,12 +16,26 @@ LINE = (
     "waiting for the praise she has already invoiced."
 )
 
+OUTPUT_PATH = "/output/entry.txt"
+MAX_CHARS = 200
+
+
+def validate(line: str) -> str:
+    """Enforce the competition's gate: one line, 1-200 chars, not blank."""
+    if not line or not line.strip():
+        raise ValueError("entry must not be empty or only whitespace")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if len(line) > MAX_CHARS:
+        raise ValueError(f"entry is {len(line)} chars, over the {MAX_CHARS} cap")
+    return line
+
 
 def main() -> None:
-    assert len(LINE) <= 200, "entry exceeds 200 characters"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    line = validate(LINE)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(line)
 
 
 if __name__ == "__main__":
